@@ -1,0 +1,46 @@
+# Local container deployment (Podman or Docker Compose).
+#   export POSTGRES_PASSWORD=...  JWT_SECRET=...  DEMO_USER_PASSWORD=...   (never commit values)
+#   podman-compose up --build
+# The app binds to its fixed container IP (not 0.0.0.0) and is published on host loopback only.
+services:
+  db:
+    image: registry.redhat.io/rhel9/postgresql-16:latest
+    environment:
+      POSTGRESQL_USER: bookstore_app
+      POSTGRESQL_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRESQL_DATABASE: bookstore
+    volumes:
+      - dbdata:/var/lib/pgsql/data
+    networks:
+      bookstore:
+        ipv4_address: 172.28.0.20
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  app:
+    build:
+      context: .
+      dockerfile: Containerfile
+    depends_on: [db]
+    environment:
+      HOST: 172.28.0.10
+      PORT: "4000"
+      DATABASE_URL: postgresql://bookstore_app:${POSTGRES_PASSWORD}@172.28.0.20:5432/bookstore
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ chars)}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-}
+      CORS_ORIGIN: http://127.0.0.1:4000
+      COOKIE_SECURE: "false" # set true behind HTTPS (e.g. an OpenShift Route with TLS)
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      bookstore:
+        ipv4_address: 172.28.0.10
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  bookstore:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+volumes:
+  dbdata:
