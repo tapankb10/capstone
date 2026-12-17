@@ -1,4 +1,4 @@
-# Pageturn Books - Capstone Online Bookstore
+# PageStack Books - Capstone Online Bookstore
 
 An e-commerce platform where a customer can browse, select and buy books.
 

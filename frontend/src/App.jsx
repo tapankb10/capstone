@@ -22,7 +22,7 @@ function Header() {
   const navigate = useNavigate();
   return (
     <header className="site-header">
-      <Link to="/" className="brand">Pageturn Books</Link>
+      <Link to="/" className="brand">PageStack Books</Link>
       <nav aria-label="Main">
         <NavLink to="/catalogue">Catalogue</NavLink>
         {user && <NavLink to="/orders">My orders</NavLink>}
@@ -68,7 +68,7 @@ export default function App() {
           <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
         </Routes>
       </main>
-      <footer className="site-footer">Pageturn Books - Capstone demo store. Payments are simulated.</footer>
+      <footer className="site-footer">PageStack Books - Capstone demo store. Payments are simulated.</footer>
     </>
   );
 }
