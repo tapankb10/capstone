@@ -1,4 +1,4 @@
-# PageStack Books - Capstone Online Bookstore
+# Online Book Bazaar - Capstone Online Bookstore
 
 An e-commerce platform where a customer can browse, select and buy books.
 
